@@ -9,7 +9,7 @@ Users enter a unique username and password, never a personal email address. Supa
 
 ### Dedicated deployment checklist
 - Use a separate Supabase project. Do not run this SQL in Glow Friends or another application database.
-- Enable password auth and signup, disable email confirmation, anonymous sign-ins, phone and other providers, and configure a minimum password length of 12. Set rate limits and bot protection before opening public registration. If CAPTCHA is enabled, integrate its token flow before activation. Do not expose a mail-based recovery flow for internal aliases.
+- Enable password auth and signup, disable email confirmation, anonymous sign-ins, phone and other providers, and configure a minimum password length of 8. Set rate limits and bot protection before opening public registration. If CAPTCHA is enabled, integrate its token flow before activation. Do not expose a mail-based recovery flow for internal aliases.
 - Run backend/setup.sql in a fresh dedicated database. It constrains login aliases, binds claims to authenticated IDs and aliases, and protects immutable usernames and owner-only design updates. Only publicly intended design data belongs in the design column.
 - Add the project URL and publishable key (never a secret or service-role key) in backend/config.js. Verify the pinned client version is available, and review dependency integrity.
 - Before enabling public registration, test account creation, duplicate names including case variants, concurrent claims, anonymous writes, cross-account updates, login alias changes, sign-out, and public read-only profiles. Check database security advisors and Auth abuse protection.
