@@ -1,14 +1,18 @@
 # DiscFarm.gg
-An interactive Minecraft-inspired collectible disc platform, v0.3 concept.
+An interactive Minecraft-inspired collectible disc platform.
 
-## Launch
-GitHub Pages: main branch, / (root). Open index.html in a modern browser for local testing. No build step or npm dependencies.
+## Current frontend
+Animated landing page, collector dashboard, Disc Studio, customizable finishes, badge workshop, saved designs, profiles, Print Lab, 2400px PNG export, and quick navigation (Ctrl+K). Community lists contain no invented collectors. Local studio works without sign-in.
 
-## Implemented
-Animated landing page; material gallery; creator dashboard; disc studio with finishes, surface patterns, accents and effects; optional public Minecraft skin preview through MCHeads; profile links; custom badges; local milestones; saved-design archive with search, sorting, rename and removal; read-only share snapshots; workspace backup/restore; Print Lab, SVG concept and 2400 × 2400 PNG artwork.
+## Account service (prepared; not connected)
+Users enter a unique username and password, never a personal email address. Supabase Auth internally uses a deterministic alias (lowercase username + @login.discfarm.invalid). No messages are intended to be sent to these aliases. Supabase handles password hashing and authentication; passwords must not be stored in app database rows, logs or browser local storage. Without a real recovery channel, forgotten-password recovery is unavailable.
 
-## Current limitations
-Browser-local storage only. No Microsoft/Minecraft account verification, centralized profiles, unique global IDs, real community statistics, authoritative badges, payment or physical ordering. Sample leaderboard data is labeled. Share links contain an unverified profile snapshot, not a live account. External skin previews and export depend on MCHeads; PNG falls back to a sample avatar when unavailable. Artwork is a graphic proof rather than a manufacturing template.
+### Dedicated deployment checklist
+- Use a separate Supabase project. Do not run this SQL in Glow Friends or another application database.
+- Enable password auth and signup, disable email confirmation, anonymous sign-ins, phone and other providers, and configure a minimum password length of 12. Set rate limits and bot protection before opening public registration. If CAPTCHA is enabled, integrate its token flow before activation. Do not expose a mail-based recovery flow for internal aliases.
+- Run backend/setup.sql in a fresh dedicated database. It constrains login aliases, binds claims to authenticated IDs and aliases, and protects immutable usernames and owner-only design updates. Only publicly intended design data belongs in the design column.
+- Add the project URL and publishable key (never a secret or service-role key) in backend/config.js. Verify the pinned client version is available, and review dependency integrity.
+- Before enabling public registration, test account creation, duplicate names including case variants, concurrent claims, anonymous writes, cross-account updates, login alias changes, sign-out, and public read-only profiles. Check database security advisors and Auth abuse protection.
+- Real statistics and authoritative official badge issuance still require server-side implementation.
 
-## Production roadmap
-Authentication and account binding, a database with access controls, verified badge ownership, live rankings, persistent public profiles, moderation and privacy controls.
+The backend has not been deployed or integration-tested. Do not interpret the local UI as a reservation or verified Minecraft account. Minecraft account ownership is not verified by a DiscFarm username. The site uses the GitHub Pages frontend; use main / (root) for deployment.
